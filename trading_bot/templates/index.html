@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Bot Dashboard</title>
+    <!-- Link to our CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- NEW: Add the Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <!-- This is the PIN lock overlay -->
+    <div id="pin-overlay">
+        <div id="pin-box">
+            <h2>🔒 AI Trading Bot Dashboard</h2>
+            <p>Enter 6-digit PIN (Hint: 131129)</p>
+            <input type="password" id="pin-input" maxlength="6">
+            <button id="pin-submit">Login</button>
+            <p id="pin-error"></p>
+        </div>
+    </div>
+
+    <!-- This is the main dashboard, hidden at first -->
+    <div id="dashboard" class="hidden">
+        
+        <!-- Header Bar (Same as before) -->
+        <header class="header">
+            <h1>AI Driven Cryptocurrency Future Trading Bot</h1>
+            <div class="controls">
+                <span>Pair: SUI/USDC</span>
+                <span>Time: 30 Days</span>
+                <button>Refresh</button>
+                <button>Logs</button>
+                <button>Pause</button>
+                <input type="password" value="131129" disabled>
+            </div>
+        </header>
+
+        <!-- Top Metrics (KPIs) (Same as before) -->
+        <section class="kpi-grid">
+            <div class="kpi-box">
+                <span class="kpi-title">Total PnL (USDC)</span>
+                <span class="kpi-value" id="val-pnl">$0.00</span>
+            </div>
+            <div class="kpi-box">
+                <span class="kpi-title">Win Rate</span>
+                <span class="kpi-value" id="val-winrate">0%</span>
+            </div>
+            <div class="kpi-box">
+                <span class="kpi-title">Total Trades</span>
+                <span class="kpi-value" id="val-trades">0</span>
+            </div>
+            <div class="kpi-box">
+                <span class="kpi-title">Open Positions</span>
+                <span class="kpi-value">0</span>
+            </div>
+            <div class="kpi-box">
+                <span class="kpi-title">RL Bot Status</span>
+                <span class="kpi-value" id="val-status">🟢 RUNNING</span>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <section class="chart-area">
+                <h3>SUI/USDC - 15min Chart | <span id="val-price">$0.00</span></h3>
+                
+                <!-- 
+                  NEW: Replaced the old "chart-placeholder" div 
+                  with a real <canvas> element for Chart.js 
+                -->
+                <div class="chart-container">
+                    <canvas id="liveChart"></canvas>
+                </div>
+
+            </section>
+            
+            <aside class="analysis-area">
+                <!-- (Same as before) -->
+                <h3>Chart Analysis Bot</h3>
+                <div class="analysis-metric">
+                    <span>Recommendation</span>
+                    <strong id="val-rec">...</strong>
+                </div>
+                <div class="analysis-metric">
+                    <span>Confidence</span>
+                    <strong id="val-conf">...</strong>
+                </div>
+                <div class="analysis-box">
+                    <strong>Key Observations</strong>
+                    <ul id="val-obs">
+                        <li>Loading...</li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+        
+        <!-- Bottom Logs Area (Same as before) -->
+        <footer class="logs-area">
+            <h3>Recent RL Decisions (Logs)</h3>
+            <table id="log-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Decision</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody id="log-table-body">
+                    <!-- Logs will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </footer>
+        
+    </div>
+    
+    <!-- Link to our JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* Basic setup */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- PIN Lock Screen (Same) --- */
+#pin-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+#pin-box {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#pin-input { font-size: 20px; padding: 10px; text-align: center; width: 150px; }
+#pin-submit { font-size: 16px; padding: 10px 20px; margin-top: 15px; }
+#pin-error { color: red; height: 20px; }
+
+
+/* --- Dashboard Layout (Same) --- */
+#dashboard {
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+}
+.header h1 { font-size: 24px; margin: 0; }
+.header .controls { display: flex; align-items: center; gap: 10px; }
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 2px solid #eee;
+}
+.kpi-box {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+.kpi-title { font-size: 14px; color: #555; }
+.kpi-value { font-size: 28px; font-weight: bold; margin-top: 5px; }
+#val-status { color: green; }
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 2px solid #eee;
+}
+.chart-area { flex: 2; }
+.analysis-area { flex: 1; }
+
+/* NEW: Replaced .chart-placeholder with this.
+  This makes the canvas fit its container.
+*/
+.chart-container {
+    position: relative;
+    height: 400px; /* Give it a fixed height */
+    width: 100%; /* Make it fill the chart-area */
+}
+
+
+.analysis-metric {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.analysis-metric span { font-size: 16px; }
+.analysis-metric strong { font-size: 20px; }
+
+.analysis-box {
+    padding: 15px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.analysis-box ul { padding-left: 20px; }
+
+.logs-area { padding-top: 20px; }
+#log-table { width: 100%; border-collapse: collapse; }
+#log-table th, #log-table td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #ddd;
+}
+#log-table th { background: #f4f4f4; }
